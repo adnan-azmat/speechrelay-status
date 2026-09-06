@@ -3,8 +3,20 @@ import { renderToStaticMarkup } from "react-dom/server";
 import Page from "@/app/page";
 import { COMPONENTS, INCIDENTS, STATUS_LABELS } from "@/lib/status";
 import { textOf } from "./helpers/html";
+import RootLayout from "@/app/layout";
 
 describe("status page", () => {
+  it("uses the shared header in the application layout", () => {
+    const html = renderToStaticMarkup(
+      <RootLayout>
+        <h1>Page</h1>
+      </RootLayout>,
+    );
+    expect(html).toContain('aria-label="Site"');
+    expect(html).toContain('href="#main"');
+    expect(html).toContain('<main id="main">');
+  });
+
   it("renders the product name, heading and section headings", () => {
     const html = renderToStaticMarkup(<Page />);
     expect(html).toContain("SpeechRelay Status");
