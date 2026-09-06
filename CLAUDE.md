@@ -15,7 +15,6 @@ Check evidence per SHA lives in `.speechrelay/state/evidence/`; session
 handoff lives in `.speechrelay/state/`. Both are gitignored from within
 `.speechrelay/state/` itself.
 
-
 ## What this is
 
 `speechrelay-status` is the **status page** for SpeechRelay, the CPU-only
