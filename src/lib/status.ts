@@ -1,5 +1,5 @@
 // All status-page data lives here, in one place, so the content rule
-// (CLAUDE.md: no unmeasured numbers, no availability claims) can be reviewed
+// (AGENTS.md: no unmeasured numbers, no availability claims) can be reviewed
 // and tested against a single source. Next.js page modules may only export
 // well-known members (default, metadata, ...), so this data cannot live in
 // the page file itself.
@@ -11,7 +11,7 @@
 // live source without also removing the placeholder labelling in
 // `src/app/page.tsx`, and do not add an uptime percentage, an SLA figure, or
 // any other historical-availability number when that happens either —
-// CLAUDE.md forbids that regardless of whether the data is live.
+// AGENTS.md forbids that regardless of whether the data is live.
 
 export type ComponentStatus =
   | "operational"

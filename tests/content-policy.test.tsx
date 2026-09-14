@@ -13,7 +13,7 @@ const siteCopy = [
   textOf(pageHtml),
 ].join("\n");
 
-// CLAUDE.md, "the content rule": this project never publishes an unmeasured
+// AGENTS.md, "the content rule": this project never publishes an unmeasured
 // number, an availability claim, or a performance/accuracy/latency claim.
 // Specific to a status page: no uptime percentage, no SLA, no "99.9%", no
 // historical availability figure — nothing here has been measured. These

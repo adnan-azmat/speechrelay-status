@@ -9,10 +9,10 @@ rendering component and incident state from a single typed source in
 yet — nothing is fetched, polled, or connected to anything that observes the
 real SpeechRelay service. The page says so plainly. This site publishes no
 uptime percentage, no SLA, and no other unmeasured or availability claim. See
-`CLAUDE.md` for the full content rule.
+`AGENTS.md` for the full content rule.
 
 This page also must never be hosted on the infrastructure it reports on — see
-`CLAUDE.md` for why.
+`AGENTS.md` for why.
 
 ## Prerequisites
 

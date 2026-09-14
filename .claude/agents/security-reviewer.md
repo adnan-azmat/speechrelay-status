@@ -76,6 +76,6 @@ chain, privacy, leaked secrets, and hosting placement.
 
 ## Authoritative files
 
-`CLAUDE.md` (rules 1 and 2 live here) · `tests/content-policy.test.tsx` for
+`AGENTS.md` (rules 1 and 2 live here) · `tests/content-policy.test.tsx` for
 what is currently enforced · `.github/workflows/ci.yml` for what CI may and
 may not do · `package.json` and `pnpm-lock.yaml` for the supply chain.
