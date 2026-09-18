@@ -17,7 +17,7 @@ export default function RootLayout({
       <body>
         <SiteHeader current="status" />
         <main id="main">{children}</main>
-        <SiteFooter />
+        <SiteFooter current="status" />
       </body>
     </html>
   );
