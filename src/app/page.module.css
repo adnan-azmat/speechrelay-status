@@ -16,5 +16,5 @@
 }
 .cards li > span + span {
   margin-left: var(--space-3);
-  color: var(--color-highlight);
+  color: var(--color-info);
 }
