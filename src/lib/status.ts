@@ -6,12 +6,13 @@
 //
 // THIS IS ALL PLACEHOLDER DATA. There is no monitoring backend behind this
 // page yet — nothing here is fetched, polled, or connected to anything that
-// actually observes the SpeechRelay service. Every status below is a
-// hand-set example value, not a live reading. Do not wire this file to a
-// live source without also removing the placeholder labelling in
-// `src/app/page.tsx`, and do not add an uptime percentage, an SLA figure, or
-// any other historical-availability number when that happens either —
-// AGENTS.md forbids that regardless of whether the data is live.
+// actually observes the SpeechRelay service. The page renders a component's
+// state only from an explicit `StatusSource`; the scaffold's source is
+// `none`, so no component can appear operational by default (#182). Do not
+// wire this file to a live source without also removing the placeholder
+// labelling in `src/app/status-view.tsx`, and do not add an uptime percentage, an
+// SLA figure, or any other historical-availability number when that happens
+// either — AGENTS.md forbids that regardless of whether the data is live.
 
 export type ComponentStatus =
   | "operational"
@@ -19,9 +20,11 @@ export type ComponentStatus =
   | "outage"
   | "maintenance";
 
+export type ComponentGroup = "Transcription service" | "Account";
+
 export type Component = {
   name: string;
-  status: ComponentStatus;
+  group: ComponentGroup;
   description: string;
 };
 
@@ -38,30 +41,86 @@ export const STATUS_LABELS: Readonly<Record<ComponentStatus, string>> = {
   maintenance: "Maintenance",
 };
 
-// Placeholder components, all shown operational: there is nothing behind
-// this page yet to report otherwise. The four ComponentStatus values above
-// are the full domain the renderer supports; this list does not need to
-// exercise all of them to be a valid placeholder.
+// A shape as well as the label, so state is never carried by colour alone.
+export const STATUS_MARKS: Readonly<Record<ComponentStatus, string>> = {
+  operational: "●",
+  degraded: "▲",
+  outage: "■",
+  maintenance: "◆",
+};
+
+export const NOT_MONITORED_LABEL = "Not monitored yet";
+export const NOT_MONITORED_MARK = "○";
+
 export const COMPONENTS: readonly Component[] = [
   {
     name: "API",
-    status: "operational",
+    group: "Transcription service",
     description: "The request and response path for transcription sessions.",
   },
   {
     name: "Streaming",
-    status: "operational",
+    group: "Transcription service",
     description:
       "The WebSocket path that carries audio in and transcript events out.",
   },
   {
     name: "Dashboard",
-    status: "operational",
+    group: "Account",
     description: "The account and usage dashboard.",
   },
 ];
 
-// No incidents have been recorded because nothing records them yet. An empty
-// list is the honest placeholder state, not a claim that nothing has ever
-// gone wrong.
-export const INCIDENTS: readonly Incident[] = [];
+/**
+ * Where the page's states come from. `none` is the scaffold's honest state:
+ * nothing observes the service, so the page shows no component state. A
+ * `live` source must name each component's state explicitly; a component it
+ * omits stays "not monitored" rather than being assumed operational.
+ */
+export type StatusSource =
+  | {
+      kind: "live";
+      componentStatuses: Readonly<Record<string, ComponentStatus>>;
+      incidents: readonly Incident[];
+    }
+  | { kind: "none" };
+
+export const STATUS_SOURCE: StatusSource = { kind: "none" };
+
+export type ComponentReading = Component & {
+  /** null means nothing observes this component, not that it is well. */
+  status: ComponentStatus | null;
+};
+
+export function componentReadings(source: StatusSource): ComponentReading[] {
+  return COMPONENTS.map((component) => ({
+    ...component,
+    status:
+      source.kind === "live"
+        ? (source.componentStatuses[component.name] ?? null)
+        : null,
+  }));
+}
+
+const SEVERITY: Readonly<Record<ComponentStatus, number>> = {
+  operational: 0,
+  maintenance: 1,
+  degraded: 2,
+  outage: 3,
+};
+
+/**
+ * The overall state, or null when any component is unobserved. A partial
+ * reading cannot support an overall claim, so it makes none.
+ */
+export function overallStatus(
+  readings: readonly ComponentReading[],
+): ComponentStatus | null {
+  if (readings.length === 0) return null;
+  if (readings.some((reading) => reading.status === null)) return null;
+  return readings.reduce<ComponentStatus>(
+    (worst, reading) =>
+      SEVERITY[reading.status!] > SEVERITY[worst] ? reading.status! : worst,
+    "operational",
+  );
+}

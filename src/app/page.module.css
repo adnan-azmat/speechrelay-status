@@ -2,19 +2,90 @@
   display: grid;
   gap: var(--space-6);
 }
-.cards {
-  display: grid;
+
+.overall {
+  display: flex;
+  align-items: baseline;
   gap: var(--space-3);
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+/* A group of components: a heading and its rule-separated rows. The gap
+   above a later group is larger than the space inside one, so the grouping
+   reads without a second border. */
+.group {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.group + .group {
+  margin-top: var(--space-5);
+}
+
+.group h3 {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.mark {
+  font-family: var(--font-mono);
+  color: var(--color-muted);
+}
+
+.name {
+  font-weight: var(--weight-heading);
+}
+
+.note {
+  margin: var(--space-2) 0 0;
+  color: var(--color-muted);
+}
+
+/* Rules instead of cards, per the identity: the state text carries the
+   meaning and the mark gives it a shape, so colour only reinforces it. */
+.rows {
+  margin: 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--color-border);
 }
-.cards li {
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  background: var(--color-surface);
+
+.rows li {
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
 }
-.cards li > span + span {
-  margin-left: var(--space-3);
+
+.rowHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.description {
+  margin: var(--space-1) 0 0;
+  color: var(--color-muted);
+}
+
+.state {
+  font-size: var(--text-sm);
+}
+
+.state[data-state="operational"] {
+  color: var(--color-success);
+}
+
+.state[data-state="degraded"],
+.state[data-state="outage"] {
+  color: var(--color-danger);
+}
+
+.state[data-state="maintenance"] {
   color: var(--color-info);
+}
+
+.state[data-state="unmonitored"] {
+  color: var(--color-muted);
 }

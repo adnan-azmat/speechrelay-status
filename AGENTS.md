@@ -244,7 +244,9 @@ read-only) and `.claude/settings.json` (tool allow and deny lists).
 It has no Vercel project and no DNS record; `src/design/sites.ts` marks it `live: false` in every front end, set in the supplier (`speechrelay-www`) and adopted with `vendor-pin.mjs update`.
 
 **The page is an explicitly labelled placeholder, not an operational monitor.**
-Recorded 2026-09-07 (#100) and still labelled so in `src/lib/status.ts` and `src/app/page.tsx`.
+Recorded 2026-09-07 (#100) and still labelled so in `src/lib/status.ts` and
+`src/app/status-view.tsx`. Nothing renders a component state without an
+explicit `StatusSource`; the scaffold's source is `none` (#182).
 
 <!-- BEGIN:nextjs-agent-rules -->
 
