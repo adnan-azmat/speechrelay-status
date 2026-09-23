@@ -66,7 +66,9 @@ centrally.
 | `pnpm text-hygiene` | changed-file gate for a missing final newline; never rewrites     |
 
 CI runs install with a frozen lockfile, then format:check, lint, typecheck,
-test and build, plus text hygiene on changed files, on every push.
+test and build, plus text hygiene on changed files, on every push to `main`
+and every pull request. The Dependency audit runs weekly and when
+`package.json` or the lockfile changes.
 
 - The doctor reports anything it cannot verify as **unknown or stale, never
   success**. Run it at session start.
@@ -181,7 +183,7 @@ dependency in the chain.
 | `src/app/`                 | Next.js 16 App Router — layout and the status page                  |
 | `src/design/`              | the shared design system and site header/footer                     |
 | `tests/`                   | Vitest: page rendering, data-source shape, content-rule enforcement |
-| `.github/workflows/ci.yml` | CI on every push                                                    |
+| `.github/workflows/ci.yml` | CI on `main` and PRs                                                |
 
 ## How to work here
 
