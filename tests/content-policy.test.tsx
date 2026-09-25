@@ -1,10 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import Page from "@/app/page";
+import NotFound from "@/app/not-found";
 import { metadata } from "@/app/layout";
 import { textOf } from "./helpers/html";
 
-const pageHtml = renderToStaticMarkup(<Page />);
+const pageHtml = [<Page key="page" />, <NotFound key="404" />]
+  .map((route) => renderToStaticMarkup(route))
+  .join("\n");
 // The rule applies to the text a visitor reads, so entities are decoded and
 // tags stripped before checking — markup-level escaping (&#x27;) is not copy.
 const siteCopy = [
